@@ -1,20 +1,18 @@
-import { NavLink, useNavigate } from "react-router";
+import { NavLink } from "react-router";
 import "./Login.css"
+import { useForm } from "react-hook-form";
+import useUser from "../../services/context/useUser";
 
 export default function Login() {
 
-  const navigate = useNavigate();
-
-  function envioFormulario(event) {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const data = {
-      email: formData.get("email"),
-      password: formData.get("password"),
-    };
-    console.log("Datos del login:", data);
-    navigate("/home");
-  }
+  const { register, handleSubmit } = useForm({
+    defaultValues: {
+      email: "agos@example.com",
+      password: "1234"
+    }
+  });
+  
+  const { login } = useUser();
 
   return (
     <section className="login-section">
@@ -29,14 +27,14 @@ export default function Login() {
             <p>Ingresá tus datos para continuar.</p>
           </div>
           <div className="login-form">
-            <form onSubmit={envioFormulario}>
+            <form onSubmit={handleSubmit(login)}>
               <label htmlFor="email">
                 Correo electronico
               </label>
               <input
                 id="email"
                 type="email"
-                name="email"
+                {...register("email", { required: true })}
                 placeholder="Escribe tu correo electronico"
               />
 
@@ -46,7 +44,7 @@ export default function Login() {
               <input
                 id="password"
                 type="password"
-                name="password"
+                {...register("password", { required: true })}
                 placeholder="Escribe tu contraseña"
               />
               <button type="submit">Iniciar sesión</button>

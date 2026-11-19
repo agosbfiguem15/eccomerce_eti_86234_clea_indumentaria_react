@@ -32,6 +32,19 @@ export default function AdminProduct() {
 
 async function envioFormulario(data) {
   let resultado;
+  let formData = new FormData();
+  formData.append("name", data.name);
+  formData.append("price", data.price);
+  formData.append("description", data.description);
+  formData.append("category", data.category); 
+  if(data.image[0]){
+    formData.append("image", data.image[0]);
+  }
+  formData.append("stock", data.stock);
+  formData.append("height", data.height);
+  formData.append("width", data.width);
+  formData.append("depth", data.depth);
+
   if (editingProductId) {
     const productoActual = products.find(
       (prod) => prod.id === editingProductId
@@ -42,7 +55,7 @@ async function envioFormulario(data) {
     };
     resultado = await updateProduct(editingProductId, product);
   } else {
-    resultado = await createProduct(data);
+    resultado = await createProduct(formData);
   }
   if (resultado) {
     setEditingProductId(null);
@@ -107,7 +120,7 @@ async function envioFormulario(data) {
             <tbody>
               {
                 products.map((producto) =>
-                  <ProductRow key={producto.id} prod={producto} handleDelete={handleDelete} handleEdit={handleEdit} />)
+                  <ProductRow key={producto._id} prod={producto} handleDelete={handleDelete} handleEdit={handleEdit} />)
               }
             </tbody>
           </table>
@@ -210,9 +223,10 @@ async function envioFormulario(data) {
             </label>
             <input
               id="image"
-              type="url"
+              type="file"
+              accept="image/*"
               {...register("image", {
-                required: "La url del producto es obligatoria"
+                required: "La imagen del producto es obligatoria"
               })}
               placeholder="Escribe la url del producto"
             />

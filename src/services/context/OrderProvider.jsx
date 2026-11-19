@@ -11,6 +11,14 @@ export default function OrderProvider({ children }) {
     return acumulador + producto.quantity;
   }, 0);
 
+//   const items = order.map(prod => ({
+//   product: prod._id,
+//   quantity: prod.quantity,
+//   price: prod.price
+// }));
+
+// const body = { items, total };
+
   function addItemToOrder(producto) {
 
     const indiceProductoExiste = order.findIndex(

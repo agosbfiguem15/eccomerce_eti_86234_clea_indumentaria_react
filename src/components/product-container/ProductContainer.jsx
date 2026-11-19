@@ -4,7 +4,7 @@ import { getProducts } from "../../services/product.service";
 import "./ProductContainer.css"
 import Swal from "sweetalert2";
 
-export default function ProductContainer() {
+export default function ProductContainer({ limit }) {
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -46,7 +46,7 @@ export default function ProductContainer() {
       <div className="products-container">
         {
           products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard key={product._id} product={product} />
           ))
         }
       </div>

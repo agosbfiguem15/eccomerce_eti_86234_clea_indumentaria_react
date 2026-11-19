@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./ProductDetail.css"
 import Swal from "sweetalert2";
-import { getProductById } from "../../services/product.service";
+import { getProductById } from "../../services/product.service.jsx";
 import { Link, useParams } from "react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHeart } from "@fortawesome/free-regular-svg-icons"

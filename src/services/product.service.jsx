@@ -1,12 +1,10 @@
-import axios from "axios";
 import Swal from "sweetalert2";
-
-const URL_BASE = "https://6a8b2f2f55d899aede9bad32.mockapi.io";
+import api from "../services/api.js";
 
 export async function getProducts() {
   try {
-    const response = await axios.get(`${URL_BASE}/products`);
-    const products = response.data;
+    const response = await api.get(`/products`)
+    const products = response.data.products;
     return products;
   } catch (error) {
     Swal.fire({
@@ -19,7 +17,7 @@ export async function getProducts() {
 
 export async function getProductById(id) {
   try {
-    const response = await axios.get(`${URL_BASE}/products/${id}`);
+    const response = await api.get(`/products/${id}`);
     const product = response.data;
     return product;
   } catch (error) {
@@ -31,25 +29,25 @@ export async function getProductById(id) {
   }
 }
 
-export async function createProduct(data) {
+export async function createProduct(formData) {
   try {
-    const product = {
-      ...data,
-      createDate: new Date().toISOString(),
-    };
-    await axios.post(`${URL_BASE}/products`, product);
+    await api.post("/products", formData);
+
     Swal.fire({
       icon: "success",
       title: "Registro exitoso",
       text: "El producto se ha registrado correctamente",
     });
+
     return true;
+
   } catch (error) {
     Swal.fire({
       icon: "error",
       title: "Error al registrar",
       text: `Verifique nuevamente, ocurrió un error al registrar el producto: ${error}`,
     });
+
     return false;
   }
 }
@@ -67,7 +65,7 @@ export async function deleteProduct(id) {
     if (!confirmResult.isConfirmed) {
       return false;
     }
-    await axios.delete(`${URL_BASE}/products/${id}`);
+    await api.delete(`/products/${id}`);
     Swal.fire({
       icon: "success",
       title: "Producto eliminado",
@@ -86,7 +84,7 @@ export async function deleteProduct(id) {
 
 export async function updateProduct(id, data) {
   try {
-    await axios.put(`${URL_BASE}/products/${id}`, data);
+    await api.put(`/products/${id}`, data);
     Swal.fire({
       icon: "success",
       title: "Producto editado",

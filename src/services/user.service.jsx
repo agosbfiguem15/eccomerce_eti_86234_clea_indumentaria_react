@@ -1,11 +1,23 @@
-import axios from "axios";
 import Swal from "sweetalert2";
+import api from "../services/api.js";
 
-const URL_BASE = "https://6a8b2f2f55d899aede9bad32.mockapi.io";
+export async function loginUser(data) {
+  try {
+    const response = await api.post(`/users/login`, data);
+    console.log("Respuesta del servidor:", response.data);
+    return response;
+  } catch (error) {
+    Swal.fire({
+      icon: "error",
+      title: "Error al iniciar sesión",
+      text: `Verifique nuevamente, ocurrió un error al iniciar sesión: ${error}`,
+    });
+  }
+}
 
 export async function getUsers() {
   try {
-    const response = await axios.get(`${URL_BASE}/users`);
+    const response = await api.get(`/users`);
     const users = response.data;
     return users;
   } catch (error) {
@@ -19,7 +31,7 @@ export async function getUsers() {
 
 export async function getUserById(id) {
   try {
-    const response = await axios.get(`${URL_BASE}/users/${id}`);
+    const response = await api.get(`/users/${id}`);
     const user = response.data;
     return user;
   } catch (error) {
@@ -37,7 +49,7 @@ export async function createUser(data) {
       ...data,
       createDate: new Date().toISOString(),
     };
-    await axios.post(`${URL_BASE}/users`, user);
+    await api.post(`/users`, user);
     Swal.fire({
       icon: "success",
       title: "Registro exitoso",
@@ -67,7 +79,7 @@ export async function deleteUser(id) {
     if (!confirmResult.isConfirmed) {
       return false;
     }
-    await axios.delete(`${URL_BASE}/users/${id}`);
+    await api.delete(`/users/${id}`);
     Swal.fire({
       icon: "success",
       title: "Usuario eliminado",
@@ -86,7 +98,7 @@ export async function deleteUser(id) {
 
 export async function updateUser(id, data) {
   try {
-    await axios.put(`${URL_BASE}/users/${id}`, data);
+    await api.put(`/users/${id}`, data);
     Swal.fire({
       icon: "success",
       title: "Usuario editado",

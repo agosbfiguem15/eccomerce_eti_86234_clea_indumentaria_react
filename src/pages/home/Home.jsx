@@ -1,8 +1,12 @@
 import "./Home.css"
 import ProductContainer from "../../components/product-container/ProductContainer"
 import { NavLink } from "react-router"
+import useUser from "../../services/context/useUser";
 
 export default function Home() {
+
+  const { user } = useUser();
+
   return (
     <>
       <section className="body-banner">
@@ -11,13 +15,18 @@ export default function Home() {
         </div>
         <div className="banner-text">
           <h5>Colección Primavera/Verano 2026</h5>
+
           <p>Descubre todos nuestros nuevos ingresos para esta temporada.</p>
         </div>
       </section>
       <section className="body-hero">
         <div className="hero-content">
           <h2>
-            <span className="highlighted-home">¡Bienvenidos a Clea Indumentaria!</span>
+            <span className="highlighted-home">
+              {user
+                ? `¡Bienvenida, ${user.name}!`
+                : "¡Bienvenidos a Clea Indumentaria!"}
+            </span>
           </h2>
           <p className="highlighted-home-paragraph">
             En Clea Indumentaria, nos apasiona la moda y la calidad. Descubre
@@ -42,7 +51,7 @@ export default function Home() {
             </NavLink>
           </h2>
         </div>
-        <ProductContainer />
+        <ProductContainer limit={8}/>
       </section>
       <section className="store-benefits">
         <div className="store-payment">

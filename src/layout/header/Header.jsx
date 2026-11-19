@@ -5,9 +5,11 @@ import { faCartShopping, faCircleUser, faHeart, faUser } from "@fortawesome/free
 import Offcanvas from "bootstrap/js/dist/offcanvas";
 import { useEffect } from "react";
 import useOrder from "../../services/context/UseOrder";
+import useUser from "../../services/context/useUser";
 
 export default function Header({ onOpenOrder }) {
-  const isAdmin = true;
+  const { user } = useUser();
+  const isAdmin = user?.role === "admin";
   const location = useLocation();
   const { totalItems } = useOrder();
 
