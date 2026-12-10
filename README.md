@@ -30,11 +30,11 @@ La aplicación se encuentra conectada a un backend propio desarrollado con Node.
 
 1. Clonar el repositorio:
 
-   `git clone https://github.com/agosbfiguem15/ecommerce-frontend.git`
+   `git clone https://github.com/agosbfiguem15/eccomerce_eti_86234_clea_indumentaria_react.git`
 
 2. Ingresar a la carpeta del proyecto:
 
-   `cd ecommerce-frontend`
+   `cd eccomerce_eti_86234_clea_indumentaria_react`
 
 3. Instalar las dependencias:
 
