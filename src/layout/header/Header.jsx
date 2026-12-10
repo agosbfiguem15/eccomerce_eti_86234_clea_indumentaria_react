@@ -1,14 +1,14 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import "./Header.css"
 import { NavLink, useLocation } from "react-router"
-import { faCartShopping, faCircleUser, faHeart, faUser } from "@fortawesome/free-solid-svg-icons"
+import { faCartShopping, faCircleUser, faUser } from "@fortawesome/free-solid-svg-icons"
 import Offcanvas from "bootstrap/js/dist/offcanvas";
 import { useEffect } from "react";
 import useOrder from "../../services/context/UseOrder";
 import useUser from "../../services/context/useUser";
 
 export default function Header({ onOpenOrder }) {
-  const { user } = useUser();
+  const { user, logout } = useUser();
   const isAdmin = user?.role === "admin";
   const location = useLocation();
   const { totalItems } = useOrder();
@@ -21,7 +21,6 @@ export default function Header({ onOpenOrder }) {
       offcanvas?.hide();
     }
     document.querySelectorAll(".offcanvas-backdrop").forEach((backdrop) => { backdrop.remove(); });
-
     document.body.style.overflow = "";
     document.body.style.paddingRight = "";
   }
@@ -88,11 +87,6 @@ export default function Header({ onOpenOrder }) {
       <div className="icon-container">
         <ul>
           <li>
-            <NavLink className="icon-item" to="/*">
-              <FontAwesomeIcon icon={faHeart} />
-            </NavLink>
-          </li>
-          <li>
             <button className="icon-item" type="button" onClick={onOpenOrder}>
               <FontAwesomeIcon icon={faCartShopping} />
               {totalItems > 0 && (
@@ -107,28 +101,64 @@ export default function Header({ onOpenOrder }) {
               <FontAwesomeIcon icon={faUser} />
             </button>
             <ul className="dropdown-menu dropdown-menu-end">
-              <li>
-                <NavLink className="dropdown-item" to="/login">
-                  Iniciar sesion
+              {user ? (
+                <>
+                  <li>
+                    <span className="dropdown-item">
+                      {user.name}
+                    </span>
+                  </li>
+                  <li>
+                    <button className="dropdown-item" onClick={logout}>
+                      Cerrar sesión
+                    </button>
+                  </li>
+                </>
+              ) : (
+                <>
+                  <li>
+                    <NavLink className="dropdown-item" to="/login">
+                      Iniciar sesión
+                    </NavLink>
+                  </li>
+                  <li>
+                    <NavLink className="dropdown-item" to="/register">
+                      Registro
+                    </NavLink>
+                  </li>
+                </>
+              )}
+            </ul>
+          </li>
+          {user ? (
+            <>
+              <li className="user-desktop">
+                <span className="icon-item">
+                  <FontAwesomeIcon icon={faCircleUser} />
+                  {user.name}
+                </span>
+              </li>
+              <li className="user-desktop">
+                <button className="icon-item" onClick={logout}>
+                  Cerrar sesión
+                </button>
+              </li>
+            </>
+          ) : (
+            <>
+              <li className="user-desktop">
+                <NavLink className="icon-item" to="/login">
+                  <FontAwesomeIcon icon={faCircleUser} />
+                  Iniciar sesión
                 </NavLink>
               </li>
-              <li>
-                <NavLink className="dropdown-item" to="/register">
+              <li className="user-desktop">
+                <NavLink className="icon-item" to="/register">
                   Registro
                 </NavLink>
               </li>
-            </ul>
-          </li>
-          <li className="user-desktop">
-            <NavLink className="icon-item" to="/login"><FontAwesomeIcon icon={faCircleUser} />
-              Iniciar sesion
-            </NavLink>
-          </li>
-          <li className="user-desktop">
-            <NavLink className="icon-item" to="/register">
-              Registro
-            </NavLink>
-          </li>
+            </>
+          )}
         </ul>
       </div>
     </header>

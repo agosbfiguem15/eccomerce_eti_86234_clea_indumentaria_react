@@ -11,7 +11,6 @@ const UserProvider = ({ children }) => {
   const [user, setUser] = useState(
     JSON.parse(localStorage.getItem("user")) || null
   );
-  // const [token, setToken] = useState(localStorage.getItem("token") || null);
 
   async function login(data) {
     try {
@@ -61,7 +60,6 @@ const UserProvider = ({ children }) => {
       user,
       login,
       logout
-      // isAdmin: user?.role === "admin"
     }}>
       {children}
     </UserContext.Provider>

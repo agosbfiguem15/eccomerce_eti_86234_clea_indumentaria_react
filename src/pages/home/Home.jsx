@@ -24,7 +24,7 @@ export default function Home() {
           <h2>
             <span className="highlighted-home">
               {user
-                ? `¡Bienvenida, ${user.name}!`
+                ? `¡Bienvenid@, ${user.name}, a Clea Indumentaria!`
                 : "¡Bienvenidos a Clea Indumentaria!"}
             </span>
           </h2>
@@ -37,7 +37,7 @@ export default function Home() {
         </div>
         <div className="hero-image">
           <img
-            src="https://res.cloudinary.com/ur7kfkyh/image/upload/v1790544711/body_isometrico.jpg"
+            src="https://res.cloudinary.com/ur7kfkyh/image/upload/v1796175036/Integrador/products/rly0vjicbu5famevs0yg.jpg"
             alt="Imagen de bienvenida a Clea Indumentaria"
           />
         </div>

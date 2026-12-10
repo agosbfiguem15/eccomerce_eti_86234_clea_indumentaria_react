@@ -1,12 +1,11 @@
 import { useForm } from "react-hook-form"
 import "./AdminProduct.css"
 import Swal from "sweetalert2";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import ProductRow from "../../../components/product-row/ProductRow";
 import { createProduct, deleteProduct, getProducts, updateProduct } from "../../../services/product.service";
 
 export default function AdminProduct() {
-  const nameInputRef = useRef(null);
   const [products, setProducts] = useState([]);
   const { register, handleSubmit, setValue, reset, formState: { errors, isValid } } = useForm({ mode: "onBlur" });
   const [editingProductId, setEditingProductId] = useState(null);
@@ -19,7 +18,7 @@ export default function AdminProduct() {
     try {
       const productos = await getProducts();
       if (productos) {
-      setProducts(productos);
+        setProducts(productos);
       }
     } catch (error) {
       Swal.fire({
@@ -30,40 +29,36 @@ export default function AdminProduct() {
     }
   }
 
-async function envioFormulario(data) {
-  let resultado;
-  let formData = new FormData();
-  formData.append("name", data.name);
-  formData.append("price", data.price);
-  formData.append("description", data.description);
-  formData.append("category", data.category); 
-  if(data.image[0]){
-    formData.append("image", data.image[0]);
-  }
-  formData.append("stock", data.stock);
-  formData.append("height", data.height);
-  formData.append("width", data.width);
-  formData.append("depth", data.depth);
+  async function envioFormulario(data) {
+    let resultado;
+    let formData = new FormData();
 
-  if (editingProductId) {
-    const productoActual = products.find(
-      (prod) => prod.id === editingProductId
-    );
-    const product = {
-      ...data,
-      createDate: productoActual.createDate,
-    };
-    resultado = await updateProduct(editingProductId, product);
-  } else {
-    resultado = await createProduct(formData);
+    formData.append("name", data.name);
+    formData.append("price", data.price);
+    formData.append("description", data.description);
+    formData.append("category", data.category);
+
+    if (data.image?.[0]) {
+      formData.append("image", data.image[0]);
+    }
+
+    formData.append("stock", data.stock);
+    formData.append("height", data.height);
+    formData.append("width", data.width);
+    formData.append("depth", data.depth || 0);
+
+    if (editingProductId) {
+      resultado = await updateProduct(editingProductId, formData);
+    } else {
+      resultado = await createProduct(formData);
+    }
+
+    if (resultado) {
+      setEditingProductId(null);
+      reset();
+      obtenerProductos();
+    }
   }
-  if (resultado) {
-    setEditingProductId(null);
-    reset();
-    nameInputRef?.current?.focus();
-    obtenerProductos();
-  }
-}
 
   async function handleDelete(id) {
     const resultado = await deleteProduct(id);
@@ -74,18 +69,17 @@ async function envioFormulario(data) {
 
   function handleEdit(id) {
     try {
-      const editProduct = products.find((prod) => prod.id === id);
+      const editProduct = products.find((prod) => prod._id === id);
       if (editProduct) {
         setValue("name", editProduct.name);
         setValue("price", editProduct.price);
         setValue("description", editProduct.description);
         setValue("category", editProduct.category);
-        setValue("image", editProduct.image);
         setValue("stock", editProduct.stock);
         setValue("height", editProduct.height);
         setValue("width", editProduct.width);
         setValue("depth", editProduct.depth);
-        setEditingProductId(editProduct.id);
+        setEditingProductId(editProduct._id);
       }
     } catch (error) {
       Swal.fire({
@@ -142,7 +136,6 @@ async function envioFormulario(data) {
             <input
               id="name"
               type="text"
-              ref={nameInputRef}
               {...register("name", {
                 required: "El nombre del producto es obligatorio",
                 minLength: {
@@ -210,9 +203,9 @@ async function envioFormulario(data) {
             <select id="category" {...register("category", {
               required: "La categoría del producto es obligatoria"
             })}>
-              <option value="">Selecciona la categoria del producto</option>
-              <option value="marroquinera">Marroquineria</option>
-              <option value="indumentaria">Indumentaria</option>
+              <option value="">Selecciona la categoría del producto</option>
+              <option value="MARROQUINERA">Marroquinería</option>
+              <option value="INDUMENTARIA">Indumentaria</option>
             </select>
             {errors.category && (
               <p className="error">{errors.category.message}</p>
@@ -226,7 +219,9 @@ async function envioFormulario(data) {
               type="file"
               accept="image/*"
               {...register("image", {
-                required: "La imagen del producto es obligatoria"
+                required: !editingProductId
+                  ? "La imagen del producto es obligatoria"
+                  : false
               })}
               placeholder="Escribe la url del producto"
             />
@@ -268,7 +263,7 @@ async function envioFormulario(data) {
                   required: "La altura del producto es obligatoria",
                   min: {
                     value: 1,
-                    required: "La altura del producto debe ser igual o mayor a 1",
+                    message: "La altura del producto debe ser igual o mayor a 1",
                   }
                 })}
                 placeholder="Escribe la altura del producto"
@@ -288,7 +283,7 @@ async function envioFormulario(data) {
                   required: "El ancho del producto es obligatorio",
                   min: {
                     value: 1,
-                    required: "El ancho del producto debe ser igual o mayor a 1",
+                    message: "El ancho del producto debe ser igual o mayor a 1",
                   }
                 })}
                 placeholder="Escribe el ancho del producto"

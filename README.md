@@ -1,84 +1,192 @@
-# Clea Indumentaria
+# Clea Indumentaria - Frontend
 
-# # Descripción del proyecto
+## Descripción del proyecto
 
-Clea Indumentaria es una aplicación web ecommerce desarrollada como proyecto integrador del Bootcamp Full Stack, orientada a ofrecer una experiencia de compra online intuitiva, dinámica y accesible.
+Clea Indumentaria es una aplicación web e-commerce desarrollada como proyecto integrador final del Bootcamp Full Stack Engineer, comisión 86234, orientada a ofrecer una experiencia de compra online intuitiva, dinámica y accesible.
 
-La plataforma permite explorar un catálogo de productos de indumentaria y marroquineria, consultar sus características y precios, y gestionar un carrito de compras funcional, con mejoras pendientes para una futura entrega. Además, cuenta con un panel de administración que facilita la gestión de productos y usuarios mediante operaciones CRUD (crear, consultar, actualizar y eliminar).
+La plataforma permite explorar un catálogo de productos de indumentaria y marroquinería, consultar sus características y precios, gestionar un carrito de compras y realizar pagos mediante Mercado Pago Checkout Pro.
 
-# # Tecnologías utilizadas
+Además, cuenta con un sistema de autenticación de usuarios mediante JWT y un panel de administración que permite gestionar productos y usuarios mediante operaciones CRUD (crear, consultar, actualizar y eliminar).
 
- - - React + Vite: desarrollo de la aplicación.
- - - JavaScript: lógica y funcionalidades.
- - - HTML y CSS: estructura y estilos.
- - - Font Awesome: iconografía.
- - - React Router: navegación entre páginas.
- - - Axios: consumo de API.
- - - React Hook Form: formularios y validaciones.
- - - SweetAlert2: alertas y confirmaciones.
- - - MockAPI: almacenamiento y gestión de datos.
+La aplicación se encuentra conectada a un backend propio desarrollado con Node.js, Express y MongoDB Atlas.
 
-# # Instalación y ejecución
+## Tecnologías utilizadas
 
- 1. Clonar el repositorio
+- **React + Vite:** desarrollo de la aplicación.
+- **JavaScript:** lógica y funcionalidades.
+- **HTML y CSS:** estructura y estilos.
+- **Bootstrap:** componentes y diseño de la interfaz.
+- **Font Awesome:** iconografía.
+- **React Router:** navegación y protección de rutas.
+- **Axios:** comunicación con la API REST.
+- **React Hook Form:** formularios y validaciones.
+- **SweetAlert2:** alertas y confirmaciones.
+- **React Context API:** administración del estado global.
+- **LocalStorage:** persistencia de la sesión y del carrito de compras.
+- **Mercado Pago Checkout Pro:** procesamiento de pagos.
+- **Cloudinary:** almacenamiento de imágenes mediante el backend.
 
- git clone https://github.com/agosbfiguem15/eccomerce_eti_86234_clea_indumentaria_react.git
+## Instalación y ejecución
 
- 2. Ingresar a la carpeta del proyecto
+1. Clonar el repositorio:
 
- cd eccomerce_eti_86234_clea_indumentaria_react
+   `git clone https://github.com/agosbfiguem15/ecommerce-frontend.git`
 
- 3. Instalar las dependencias
+2. Ingresar a la carpeta del proyecto:
 
- npm install
+   `cd ecommerce-frontend`
 
- 4. Ejecutar el proyecto
+3. Instalar las dependencias:
 
- npm run dev
+   `npm install`
 
- 5. Abrir en el navegador
+4. Configurar las variables de entorno.
 
- Ingresar a la dirección local que indique Vite en la terminal.
+5. Iniciar el servidor del backend.
 
-# # Funcionalidades
+6. Ejecutar el frontend:
 
- - - Página de inicio con banner, productos destacados y beneficios.
- - - Catálogo y detalle de productos.
- - - Carrito de compras. Permite agregar productos, aumentar o disminuir cantidades respetando el stock disponible, eliminar productos mediante confirmación con SweetAlert2 y visualizar el total de la compra actualizado automáticamente.
- - - Gestión del carrito mediante Context API. Implementación de un contexto global en React para compartir el estado del carrito entre los componentes, actualizar el contador de productos en el encabezado y mantener sincronizada la información de la compra.
- - - Registro de usuarios.
- - - Panel de administración. Actualmente, la visibilidad del acceso al panel se controla manualmente mediante la constante isAdmin, definida en el archivo Header.jsx. Al establecer su valor en true, se muestra la opción Administrador en el menú de navegación; al establecerlo en false, se oculta. Este mecanismo es temporal y únicamente controla la visibilidad del enlace. No implementa autenticación ni restringe el acceso directo a las rutas administrativas. En futuras entregas se incorporará la autenticación correspondiente.
- - - Gestión de productos y usuarios.
- - - Consumo de API mediante Axios.
- - - Validaciones de formularios.
- - - Diseño responsive. La aplicación se adapta a computadoras, tablets y celulares mediante Media Queries.
+   `npm run dev`
 
-# # Estructura del proyecto
+7. Abrir en el navegador la dirección local indicada por Vite.
+
+## Variables de entorno
+
+Crear un archivo `.env` en la raíz del proyecto con la siguiente variable:
+
+`VITE_API_BASE_URL=http://localhost:3000/api`
+
+Esta variable permite configurar la URL base del backend con el que se comunica la aplicación.
+
+## Funcionalidades
+
+### Navegación y catálogo
+
+- Página de inicio con banner, productos destacados y beneficios.
+- Catálogo de productos.
+- Visualización del detalle de cada producto.
+- Consulta de precios, características y stock disponible.
+- Visualización de imágenes almacenadas en Cloudinary.
+- Página de error 404 para rutas inexistentes.
+
+### Autenticación y autorización
+
+- Registro de nuevos usuarios.
+- Inicio de sesión conectado al backend.
+- Autenticación mediante tokens JWT.
+- Persistencia de la sesión mediante LocalStorage.
+- Cierre de sesión.
+- Administración del estado de autenticación mediante Context API.
+- Menú de navegación dinámico según el estado de sesión y el rol del usuario.
+- Protección de rutas administrativas.
+- Diferenciación entre usuarios administradores y clientes.
+
+### Panel de administración
+
+- Consulta, creación, edición y eliminación de productos.
+- Consulta, edición y eliminación de usuarios.
+- Carga y actualización de imágenes de productos.
+- Validación de formularios mediante React Hook Form.
+- Confirmaciones y notificaciones mediante SweetAlert2.
+- Acceso restringido a usuarios con rol administrador.
+
+### Carrito de compras
+
+- Incorporación de productos al carrito.
+- Incremento y disminución de cantidades.
+- Validación del stock disponible.
+- Eliminación individual de productos.
+- Opción para vaciar el carrito.
+- Cálculo automático de subtotales y total de compra.
+- Contador de productos en el encabezado.
+- Gestión del estado global mediante React Context API.
+- Persistencia del carrito mediante LocalStorage.
+- Persistencia independiente del carrito de compras por usuario mediante LocalStorage.
+- Gestión de un carrito independiente para visitantes sin sesión.
+
+### Formulario de contacto
+
+- Formulario de contacto disponible para todos los visitantes, sin necesidad de iniciar sesión.
+- Validación de campos obligatorios mediante React Hook Form.
+- Envío de consultas al backend mediante Axios.
+- Almacenamiento de los mensajes en MongoDB Atlas.
+- Confirmaciones de envío y notificaciones de errores mediante SweetAlert2.
+- Limpieza automática del formulario después de un envío exitoso.
+- Visualización de la ubicación del local mediante Google Maps.
+- Información sobre horarios de atención.
+
+### Proceso de compra y pagos
+
+- Generación de órdenes de compra mediante el backend.
+- Integración con Mercado Pago Checkout Pro.
+- Redirección a la plataforma de pago.
+- Procesamiento de pagos en entorno de prueba.
+- Verificación del estado del pago mediante el backend.
+- Visualización de los estados de pago aprobado, rechazado y pendiente.
+- Vaciado del carrito después de confirmar un pago aprobado.
+
+### Diseño responsive
+
+La aplicación se adapta a diferentes tamaños de pantalla, incluyendo computadoras, tablets y dispositivos móviles, mediante CSS, Media Queries y Bootstrap.
+
+## Estructura del proyecto
 
 La aplicación está organizada mediante una estructura modular que facilita el mantenimiento y la reutilización del código.
 
- - - Components: componentes reutilizables de la interfaz.
- - - Pages: páginas principales de la aplicación.
- - - Layout: estructura general de navegación, encabezado y pie de página.
- - - Services: funciones encargadas de la comunicación con la API.
- - - Context: administración del estado global del carrito de compras mediante React Context API.
- - - Utils: funciones auxiliares reutilizables.
+- **Components:** componentes reutilizables de la interfaz.
+- **Pages:** páginas principales de la aplicación.
+- **Layout:** estructura general de navegación, encabezado y pie de página.
+- **Services:** funciones encargadas de la comunicación con la API REST.
+- **Context:** administración del estado global del carrito y de la autenticación.
+- **Utils:** funciones auxiliares reutilizables.
 
-# # Próximas mejoras
+## Usuarios de prueba
 
-Actualmente, la aplicación cuenta con las funcionalidades principales de navegación, gestión de productos y usuarios, y administración del carrito de compras.
+| Rol | Email | Contraseña |
+|---|---|---|
+| Administrador | admin@admin.com | 1234 |
+| Cliente | cliente@cliente.com | 1234 |
 
-Para futuras entregas se contempla:
+Estas cuentas están destinadas exclusivamente a la evaluación del proyecto.
 
- - - Implementar un sistema de autenticación y autorización de usuarios.
- - - Incorporar persistencia del carrito de compras para conservar los productos al actualizar la página.
- - - Completar el proceso de compra.
- - - Incorporar nuevas funcionalidades que mejoren la experiencia del usuario.
- - - Incorporar la funcionalidad del botón de productos favoritos.
- - - Incorporar la funcionalidad del formulario de contacto, en mockapi no se puede crear un nuevo resource donde guardar los datos.   
+## Integración con el backend
 
-# # Autora
+El frontend consume una API REST desarrollada con Node.js, Express y MongoDB Atlas.
 
-Agostina Belén Figueroa Maidana
+La comunicación se realiza mediante Axios, utilizando interceptores para incorporar el token JWT en las solicitudes que requieren autenticación y gestionar respuestas de sesión no autorizada.
 
-Proyecto integrador — Bootcamp Full Stack - Segunda entrega. 
+El backend es responsable de validar los datos, gestionar los permisos de acceso, almacenar la información, procesar las imágenes y verificar las operaciones de pago.
+
+## Integración con Mercado Pago
+
+La aplicación utiliza Mercado Pago Checkout Pro mediante la API de Orders en un entorno de prueba.
+
+El usuario puede finalizar una compra desde el carrito y ser redirigido a Mercado Pago para realizar el pago.
+
+Una vez finalizada la operación, el usuario regresa al frontend, donde se verifica el estado del pago mediante el backend.
+
+La aplicación contempla tres resultados:
+
+- Pago aprobado: confirmación de compra y vaciado del carrito.
+- Pago rechazado: notificación y conservación del carrito.
+- Pago pendiente: información sobre el estado de la operación y conservación del carrito.
+
+La recepción externa de notificaciones mediante webhook requiere una URL pública del backend.
+
+## Próximas mejoras
+
+- Completar la configuración del retorno automático de Mercado Pago.
+- Completar la configuración externa de notificaciones mediante webhook.
+- Publicar la aplicación en un entorno de producción.
+
+## Autora
+
+**Agostina Belén Figueroa Maidana**
+
+Ingeniera en Informática.
+
+Bootcamp Full Stack Engineer - Comisión 86234.
+
+Proyecto Integrador Final - Tercera entrega.
+
+Diciembre 2026.

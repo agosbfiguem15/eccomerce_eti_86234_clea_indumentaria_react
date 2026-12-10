@@ -10,7 +10,7 @@ export async function getProducts() {
     Swal.fire({
       icon: "error",
       title: "Hubo un error al obtener los productos",
-      text: `Verifique nuevamente, ocurrió un error al obtener los productos: ${error}`,
+      text: `Verifique nuevamente, ocurrió un error al obtener los productos: ${error.message}`,
     });
   }
 }
@@ -18,13 +18,13 @@ export async function getProducts() {
 export async function getProductById(id) {
   try {
     const response = await api.get(`/products/${id}`);
-    const product = response.data;
+    const product = response.data.product;
     return product;
   } catch (error) {
     Swal.fire({
       icon: "error",
       title: "Hubo un error al obtener los productos",
-      text: `Verifique nuevamente, ocurrió un error al obtener los productos: ${error}`,
+      text: `Verifique nuevamente, ocurrió un error al obtener los productos: ${error.message}`,
     });
   }
 }
@@ -45,7 +45,7 @@ export async function createProduct(formData) {
     Swal.fire({
       icon: "error",
       title: "Error al registrar",
-      text: `Verifique nuevamente, ocurrió un error al registrar el producto: ${error}`,
+      text: `Verifique nuevamente, ocurrió un error al registrar el producto: ${error.message}`,
     });
 
     return false;
@@ -76,7 +76,7 @@ export async function deleteProduct(id) {
     Swal.fire({
       icon: "error",
       title: "Error al eliminar",
-      text: `Verifique nuevamente, ocurrió un error al eliminar el producto: ${error}`,
+      text: `Verifique nuevamente, ocurrió un error al eliminar el producto: ${error.message}`,
     });
     return false;
   }
@@ -95,7 +95,7 @@ export async function updateProduct(id, data) {
     Swal.fire({
       icon: "error",
       title: "Error al editar el producto",
-      text: `Verifique nuevamente, ocurrió un error al editar el producto: ${error}`,
+      text: `Verifique nuevamente, ocurrió un error al editar el producto: ${error.message}`,
     });
     return false;
   }

@@ -3,19 +3,20 @@ import "./ProductDetail.css"
 import Swal from "sweetalert2";
 import { getProductById } from "../../services/product.service.jsx";
 import { Link, useParams } from "react-router";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faHeart } from "@fortawesome/free-regular-svg-icons"
 import useOrder from "../../services/context/UseOrder.jsx";
 
 export default function ProductDetail() {
 
   const [producto, setProducto] = useState();
+  const [loading, setLoading] = useState(true);
   const params = useParams();
   const id = params.id;
   const { addItemToOrder } = useOrder();
 
   useEffect(() => {
     async function obtenerElProducto() {
+      setLoading(true);
+      setProducto(undefined);
       try {
         const product = await getProductById(id);
         if (product) {
@@ -27,22 +28,43 @@ export default function ProductDetail() {
           title: "Hubo un error al cargar el producto",
           text: `Error al cargar el producto: ${error}`,
         });
+      } finally {
+        setLoading(false);
       }
     }
+
     obtenerElProducto();
   }, [id]);
 
+  if (loading) {
+    return (
+      <div className="products-loading">
+        <div className="spinner-border" role="status">
+          <span className="visually-hidden">Cargando...</span>
+        </div>
+        <p>Estamos preparando tu producto...</p>
+      </div>
+    );
+  }
+
+  if (!producto) {
+    return (
+      <div className="text-center my-5">
+        <h4>No se pudo cargar el producto</h4>
+        <Link to="/products">Volver al catálogo</Link>
+      </div>
+    );
+  }
   return (
     <div className="product-container">
       <div className="product-image">
         <img src={producto?.image} alt={producto?.name} />
       </div>
       <div className="product-body">
-        <Link to="/*" className="favorite-btn">
-          <FontAwesomeIcon icon={faHeart} />
-        </Link>
         <p className="product-category">
-          <large className="text-body-secondary">{producto?.category}</large>
+          <span className="text-body-secondary">
+            {producto.category}
+          </span>
         </p>
         <h2 className="product-title">{producto?.name}</h2>
         <div className="product-price">Precio: <span className="highlight"> ${Number(producto?.price)}</span>
@@ -64,9 +86,28 @@ export default function ProductDetail() {
             </li>
           </ul>
         </div>
+        <div className="product-description">
+          <h4>
+            <span className="highlight">Disponibilidad: </span>
+
+            {producto.stock > 0 ? (
+              <span className="text-success">
+                {producto.stock} unidades disponibles
+              </span>
+            ) : (
+              <span className="text-danger">
+                Sin stock
+              </span>
+            )}
+          </h4>
+        </div>
         <div className="product-button">
-          <button className="btn btn-secondary" disabled={!producto || Number(producto.stock) <= 0} onClick={() => addItemToOrder(producto)}>
-            Comprar
+          <button
+            className="btn btn-secondary"
+            disabled={producto.stock <= 0}
+            onClick={() => addItemToOrder(producto)}
+          >
+            {producto.stock > 0 ? "Comprar" : "Sin stock"}
           </button>
         </div>
       </div>

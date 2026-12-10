@@ -6,7 +6,7 @@ import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 
 export default function UserForm({ onSubmit, editingUser }) {
 
-  const { register, handleSubmit, getValues, watch, reset, formState: { errors, isValid, isDirty } } = useForm({ mode: "onBlur", reValidateMode: "onChange",   defaultValues: { message: "Usuario registrado en Clea Indumentaria." }});
+  const { register, handleSubmit, getValues, watch, reset, formState: { errors, isValid, isDirty } } = useForm({ mode: "onBlur", reValidateMode: "onChange", defaultValues: { message: "Usuario registrado en Clea Indumentaria." } });
   const [showPassword, setShowPassword] = useState(false);
   const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
 
@@ -22,9 +22,9 @@ export default function UserForm({ onSubmit, editingUser }) {
       reset({
         name: editingUser.name ?? "",
         email: editingUser.email ?? "",
-        password: editingUser.password ?? "",
-        passwordConfirm: editingUser.password ?? "",
-        date: editingUser.date ?? "",
+        password: "",
+        passwordConfirm: "",
+        bornDate: editingUser.bornDate?.split("T")[0] ?? "",
         country: editingUser.country ?? "",
         province: editingUser.province ?? "",
         message: editingUser.message || "Usuario registrado en Clea Indumentaria."
@@ -77,14 +77,16 @@ export default function UserForm({ onSubmit, editingUser }) {
       {errors.email && <p className="error">{errors.email.message}</p>}
 
       <label htmlFor="password">
-        Contraseña <span className="required">*</span>
+        Contraseña {!editingUser && <span className="required">*</span>}
       </label>
       <div className="password-container">
         <input
           id="password"
           type={showPassword ? "text" : "password"}
           {...register("password", {
-            required: "La contraseña es obligatoria",
+            required: !editingUser
+              ? "La contraseña es obligatoria"
+              : false,
             minLength: {
               value: 6,
               message: "La contraseña debe tener al menos 6 caracteres"
@@ -94,12 +96,17 @@ export default function UserForm({ onSubmit, editingUser }) {
               message: "La contraseña no puede tener más de 100 caracteres"
             },
             pattern: {
-              value: /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])[A-Za-z0-9]{6,}$/,
+              value: /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])[A-Za-z0-9]{6,100}$/,
               message: "La contraseña debe tener al menos 6 caracteres, una mayúscula, una minúscula y un número"
-            }
+            },
+            deps: ["passwordConfirm"]
           })}
 
-          placeholder="Escribe tu contraseña"
+          placeholder={
+            editingUser
+              ? "Dejar vacío para conservar la contraseña"
+              : "Escribe tu contraseña"
+          }
           maxLength={100}
         />
         <button type="button" className="password-toggle" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}>
@@ -109,15 +116,20 @@ export default function UserForm({ onSubmit, editingUser }) {
       {errors.password && <p className="error">{errors.password.message}</p>}
 
       <label htmlFor="passwordConfirm">
-        Repetir contraseña <span className="required">*</span>
-      </label>
+        Repetir contraseña {(!editingUser || !!watch("password")) && (
+          <span className="required">*</span>
+        )}      </label>
       <div className="password-container">
         <input
           id="passwordConfirm"
           type={showPasswordConfirm ? "text" : "password"}
           {...register("passwordConfirm", {
-            required: "Es necesario confirmar la contraseña",
-            validate: (value) => value === getValues("password") || "Las contraseñas no coinciden"
+            required: !editingUser || !!watch("password")
+              ? "Es necesario confirmar la contraseña"
+              : false,
+            validate: (value) =>
+              value === getValues("password") ||
+              "Las contraseñas no coinciden"
           })}
 
           placeholder="Repite tu contraseña"
@@ -129,17 +141,23 @@ export default function UserForm({ onSubmit, editingUser }) {
       </div>
       {errors.passwordConfirm && <p className="error">{errors.passwordConfirm.message}</p>}
 
-      <label htmlFor="date">
+      <label htmlFor="bornDate">
         Fecha de nacimiento <span className="required">*</span>
       </label>
       <input
-        id="date"
+        id="bornDate"
         type="date"
-        {...register("date", {
+        max={new Date().toLocaleDateString("en-CA")}
+        {...register("bornDate", {
           required: "La fecha de nacimiento es obligatoria",
+          validate: (value) =>
+            value < new Date().toLocaleDateString("en-CA") ||
+            "La fecha de nacimiento debe ser anterior a la fecha actual"
         })}
       />
-      {errors.date && <p className="error">{errors.date.message}</p>}
+      {errors.bornDate && (
+        <p className="error">{errors.bornDate.message}</p>
+      )}
 
       <label htmlFor="country">
         País <span className="required">*</span>

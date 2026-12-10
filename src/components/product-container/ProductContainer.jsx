@@ -8,6 +8,7 @@ export default function ProductContainer({ limit }) {
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const visibleProducts = limit ? products.slice(0, limit) : products;
 
   useEffect(() => {
     obtenerProductos();
@@ -41,11 +42,19 @@ export default function ProductContainer({ limit }) {
     );
   }
 
+  if (products.length === 0) {
+    return (
+      <div className="text-center my-5">
+        <p>Por el momento no tenemos productos disponibles.</p>
+      </div>
+    );
+  }
+
   return (
     <>
       <div className="products-container">
         {
-          products.map((product) => (
+          visibleProducts.map((product) => (
             <ProductCard key={product._id} product={product} />
           ))
         }

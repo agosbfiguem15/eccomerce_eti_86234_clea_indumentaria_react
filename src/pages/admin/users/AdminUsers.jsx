@@ -30,19 +30,24 @@ export default function AdminUsers() {
 
   async function envioFormulario(data) {
     let resultado;
+
     if (editingUser) {
-      const user = {
-        ...data,
-        createDate: editingUser.createDate,
-      };
-      resultado = await updateUser(editingUser.id, user);
+      const { ...user } = data;
+
+      if (!user.password) {
+        delete user.password;
+      }
+
+      resultado = await updateUser(editingUser._id, user);
     } else {
       resultado = await createUser(data);
     }
+
     if (resultado) {
       setEditingUser(null);
       await obtenerUsuarios();
     }
+
     return resultado;
   }
 
@@ -55,7 +60,7 @@ export default function AdminUsers() {
 
   function handleEdit(id) {
     try {
-      const editUser = users.find((user) => user.id === id);
+      const editUser = users.find((user) => user._id === id);
       if (editUser) {
         setEditingUser(editUser);
       }
@@ -90,7 +95,7 @@ export default function AdminUsers() {
             <tbody>
               {
                 users.map((user) =>
-                  <UserRow key={user.id} user={user} handleDelete={handleDelete} handleEdit={handleEdit} />)
+                  <UserRow key={user._id} user={user} handleDelete={handleDelete} handleEdit={handleEdit} />)
               }
             </tbody>
           </table>
@@ -101,13 +106,13 @@ export default function AdminUsers() {
         <div className="create-title">
           <h2>
             <span className="highlight">
-              Crear usuario
+              {editingUser ? "Editar usuario" : "Crear usuario"}
             </span>
           </h2>
         </div>
         <div className="create-container">
           <UserForm
-            key={editingUser ? editingUser.id : "nuevo"}
+            key={editingUser ? editingUser._id : "nuevo"}
             onSubmit={envioFormulario}
             editingUser={editingUser}
           />

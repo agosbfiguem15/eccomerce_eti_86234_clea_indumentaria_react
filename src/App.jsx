@@ -12,6 +12,7 @@ import Register from './pages/register/Register'
 import Layout from './layout/Layout'
 import Login from './pages/login/Login'
 import AdminGuard from './services/guard/AdminGuard'
+import Payment from './pages/payment/Payment'
 
 export default function App() {
 
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="/login" element={<Login />} />
 
           <Route element={<Layout />} >
+            <Route index element={<Home />} />
             <Route path="/home" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
@@ -32,13 +34,11 @@ export default function App() {
               <Route path="users" element={<AdminUsers />} />
               <Route path="products" element={<AdminProduct />} />
             </Route>
-            {/* <Route path="/admin" element={<Admin />} />
-          <Route path="/admin/users" element={<AdminUsers />} />
-          <Route path="/admin/products" element={<AdminProduct />} /> */}
             <Route path="/products" element={<Products />} />
             <Route path="/products/products-detail/:id" element={<ProductDetail />} />
+            <Route path="/payment/:status/:id" element={<Payment />} />
 
-            <Route path="*" element={<Home />} />
+            <Route path="/*" element={<h1 className="not-found">404 - Página no encontrada</h1>} />
           </Route>
         </Routes>
       </main>

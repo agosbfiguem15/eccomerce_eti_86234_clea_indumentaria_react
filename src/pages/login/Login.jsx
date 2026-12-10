@@ -5,12 +5,7 @@ import useUser from "../../services/context/useUser";
 
 export default function Login() {
 
-  const { register, handleSubmit } = useForm({
-    defaultValues: {
-      email: "agos@example.com",
-      password: "1234"
-    }
-  });
+  const { register, handleSubmit } = useForm({});
   
   const { login } = useUser();
 

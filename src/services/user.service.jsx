@@ -4,13 +4,12 @@ import api from "../services/api.js";
 export async function loginUser(data) {
   try {
     const response = await api.post(`/users/login`, data);
-    console.log("Respuesta del servidor:", response.data);
     return response;
   } catch (error) {
     Swal.fire({
       icon: "error",
       title: "Error al iniciar sesión",
-      text: `Verifique nuevamente, ocurrió un error al iniciar sesión: ${error}`,
+      text: `Verifique nuevamente, ocurrió un error al iniciar sesión: ${error.message}`,
     });
   }
 }
@@ -24,7 +23,7 @@ export async function getUsers() {
     Swal.fire({
       icon: "error",
       title: "Hubo un error al obtener los usuarios",
-      text: `Verifique nuevamente, ocurrió un error al obtener los usuarios: ${error}`,
+      text: `Verifique nuevamente, ocurrió un error al obtener los usuarios: ${error.message}`,
     });
   }
 }
@@ -32,23 +31,20 @@ export async function getUsers() {
 export async function getUserById(id) {
   try {
     const response = await api.get(`/users/${id}`);
-    const user = response.data;
+    const user = response.data.user;
     return user;
   } catch (error) {
     Swal.fire({
       icon: "error",
       title: "Hubo un error al obtener los usuarios",
-      text: `Verifique nuevamente, ocurrió un error al obtener los usuarios: ${error}`,
+      text: `Verifique nuevamente, ocurrió un error al obtener los usuarios: ${error.message}`,
     });
   }
 }
 
 export async function createUser(data) {
   try {
-    const user = {
-      ...data,
-      createDate: new Date().toISOString(),
-    };
+    const { ...user } = data;
     await api.post(`/users`, user);
     Swal.fire({
       icon: "success",
@@ -60,8 +56,9 @@ export async function createUser(data) {
     Swal.fire({
       icon: "error",
       title: "Error al registrar",
-      text: `Verifique nuevamente, ocurrió un error al registrar el usuario: ${error}`,
+      text: error.response?.data?.message || "Ocurrió un error al registrar el usuario",
     });
+
     return false;
   }
 }
@@ -90,7 +87,7 @@ export async function deleteUser(id) {
     Swal.fire({
       icon: "error",
       title: "Error al eliminar",
-      text: `Verifique nuevamente, ocurrió un error al eliminar el usuario: ${error}`,
+      text: `Verifique nuevamente, ocurrió un error al eliminar el usuario: ${error.message}`,
     });
     return false;
   }
@@ -109,7 +106,7 @@ export async function updateUser(id, data) {
     Swal.fire({
       icon: "error",
       title: "Error al editar el usuario",
-      text: `Verifique nuevamente, ocurrió un error al editar el usuario: ${error}`,
+      text: `Verifique nuevamente, ocurrió un error al editar el usuario: ${error.message}`,
     });
     return false;
   }

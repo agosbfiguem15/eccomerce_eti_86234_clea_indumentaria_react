@@ -1,8 +1,26 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import "./Contact.css"
 import { faClock } from "@fortawesome/free-solid-svg-icons"
+import { useForm } from "react-hook-form";
+import { createContact } from "../../services/contact.service.jsx";
 
 export default function Contact() {
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { isSubmitting }
+  } = useForm();
+
+  async function envioFormulario(data) {
+    const success = await createContact(data);
+
+    if (success) {
+      reset();
+    }
+  }
+
   return (
     <div className="contact">
       <section className="contact-section">
@@ -11,55 +29,65 @@ export default function Contact() {
           <h3>¿Tienes alguna pregunta? Estamos aquí para ayudarte.</h3>
         </div>
         <div className="contact-container">
-          <form action="" className="contact-form">
+          <form
+            onSubmit={handleSubmit(envioFormulario)}
+            className="contact-form"
+          >
             <label htmlFor="name">
               Nombre completo <span className="required">*</span>
             </label>
             <input
               id="name"
               type="text"
-              name="name"
-              required=""
+              {...register("name", { required: true })}
+              required
               placeholder="Escriba su nombre completo"
               maxLength={50}
             />
+
             <label htmlFor="email">
-              Correo electronico <span className="required">*</span>
+              Correo electrónico <span className="required">*</span>
             </label>
             <input
               id="email"
               type="email"
-              name="email"
-              required=""
-              placeholder="Escriba su correo electronico"
+              {...register("email", { required: true })}
+              required
+              placeholder="Escriba su correo electrónico"
               maxLength={100}
             />
+
             <label htmlFor="subject">
               Asunto <span className="required">*</span>
             </label>
             <input
               id="subject"
               type="text"
-              name="subject"
-              required=""
-              placeholder="¿Sobre que tema deseas ayuda?"
+              {...register("subject", { required: true })}
+              required
+              placeholder="¿Sobre qué tema deseas ayuda?"
               maxLength={100}
             />
+
             <label htmlFor="message">
               Mensaje <span className="required">*</span>
             </label>
             <textarea
               id="message"
-              name="message"
+              {...register("message", { required: true })}
+              required
               placeholder="Escribe los detalles de tus observaciones aquí"
-              required=""
               minLength={20}
               maxLength={1000}
               rows={5}
-              defaultValue={""}
             />
-            <button type="submit" className="form-button">
-              Enviar Mensaje
+
+            <button
+              type="submit"
+              className="form-button"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Enviando..." : "Enviar mensaje"}
             </button>
           </form>
         </div>
@@ -84,14 +112,14 @@ export default function Contact() {
       <section className="contact-information">
         <div className="store-schedule">
           <div className="store-icon">
-            <FontAwesomeIcon icon={faClock} size="2xl"/>
+            <FontAwesomeIcon icon={faClock} size="2xl" />
           </div>
           <h3>Horarios de atencion</h3>
           <p>08:00 am a 12:00 pm - 17:00 pm a 21:00 pm</p>
         </div>
         <div className="store-contact">
           <div className="store-icon">
-            <FontAwesomeIcon icon={faClock} size="2xl"/>
+            <FontAwesomeIcon icon={faClock} size="2xl" />
           </div>
           <h3>Atención personalizada</h3>
           <p>Estamos disponibles para ayudarte y responder todas tus consultas</p>
